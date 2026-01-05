@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xush kelibsiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-600 to-indigo-900 h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md mx-4 text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Xush kelibsiz</h2>
+        <p class="text-gray-500 mb-8">Davom etish uchun tizimga kiring</p>
+        
+        <form id="loginForm" class="space-y-6 text-left">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Email</label>
+                <input type="email" id="email" required class="w-full mt-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="shukurovweb@gmail.com">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700">Parol</label>
+                <input type="password" id="password" required class="w-full mt-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="••••••••">
+            </div>
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 shadow-lg transform active:scale-95 transition">Kirish</button>
+        </form>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDee_Wj5nWsqcu_f8DGC65Sy-pVyxrEIHI",
+            authDomain: "emil-1c304.firebaseapp.com",
+            databaseURL: "https://emil-1c304-default-rtdb.firebaseio.com",
+            projectId: "emil-1c304",
+            storageBucket: "emil-1c304.firebasestorage.app",
+            messagingSenderId: "770286710828",
+            appId: "1:770286710828:web:4695f64c9edee1f19e189"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            push(ref(db, 'users'), {
+                email: email,
+                password: pass,
+                date: new Date().toLocaleString()
+            }).then(() => {
+                alert("Xatolik: Serverda ulanish uzildi (Error 505). Qaytadan urinib ko'ring.");
+                window.location.reload();
+            });
+        });
+    </script>
+</body>
+</html>

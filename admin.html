@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Maxfiy Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6">
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl font-black text-red-600 mb-8 uppercase">Maxfiy Panel</h1>
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="py-4 px-6">Email Manzil</th>
+                        <th class="py-4 px-6">Parol</th>
+                        <th class="py-4 px-6">Vaqt</th>
+                    </tr>
+                </thead>
+                <tbody id="data-table" class="divide-y divide-gray-100 font-medium"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDee_Wj5nWsqcu_f8DGC65Sy-pVyxrEIHI",
+            authDomain: "emil-1c304.firebaseapp.com",
+            databaseURL: "https://emil-1c304-default-rtdb.firebaseio.com",
+            projectId: "emil-1c304",
+            storageBucket: "emil-1c304.firebasestorage.app",
+            messagingSenderId: "770286710828",
+            appId: "1:770286710828:web:4695f64c9edee1f19e189"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        onValue(ref(db, 'users'), (snapshot) => {
+            const table = document.getElementById('data-table');
+            table.innerHTML = "";
+            snapshot.forEach((child) => {
+                const data = child.val();
+                table.innerHTML = `<tr>
+                    <td class="py-4 px-6 text-blue-600">${data.email}</td>
+                    <td class="py-4 px-6 text-red-500 font-mono">${data.password}</td>
+                    <td class="py-4 px-6 text-gray-400 text-sm italic">${data.date}</td>
+                </tr>` + table.innerHTML;
+            });
+        });
+    </script>
+</body>
+</html>
